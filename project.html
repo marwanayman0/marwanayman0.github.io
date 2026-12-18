@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project — Marwan Ayman (Marxen)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="project-page">
+  <div id="draftBanner" class="draft-banner" hidden>
+    <span class="draft-banner-dot"></span>
+    <span>Previewing unsaved Studio draft</span>
+    <a href="./admin/">Back to Studio</a>
+  </div>
+
+  <!-- Cut+Run Single-Detail Sticky Top Bar -->
+  <header id="projectTopbar" class="project-topbar">
+    <div class="project-topbar-inner">
+      <a id="backToProjects" href="./#work" class="back-projects-link">
+        <span aria-hidden="true">←</span>
+        <span>All Projects</span>
+      </a>
+      <a id="projectBrandLink" href="./" class="project-brand-center">Marwan Ayman</a>
+      <div class="project-top-actions">
+        <button id="shareProjectBtn" type="button" class="top-share-btn">Share</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Project Title & Client Header -->
+    <section class="project-hero-header">
+      <div id="projectEyebrow" class="project-eyebrow"></div>
+      <h1 id="projectTitle" class="project-page-title">Loading project...</h1>
+      <p id="projectClientLine" class="project-client-line"></p>
+    </section>
+
+    <!-- Full-Bleed Cinema Screening Stage -->
+    <section class="theater-band" aria-label="Video Player">
+      <div class="theater-stage">
+        <div id="videoShell" class="video-shell is-vertical"></div>
+        <div class="theater-bar">
+          <div id="theaterMeta"></div>
+          <a id="originalVideoLink" href="#" target="_blank" rel="noopener" class="theater-source-btn">
+            <span>Open Original Video</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Project Breakdown & Production Credits -->
+    <section class="project-details-section">
+      <div class="project-details-grid">
+        <div>
+          <h2 class="detail-block-title">Project Overview</h2>
+          <p id="projectOverview" class="detail-lead-text"></p>
+
+          <div class="detail-role-box">
+            <span class="detail-block-title" style="margin-bottom: 0;">What I Did</span>
+            <p id="projectRole"></p>
+          </div>
+        </div>
+
+        <aside class="credits-card" aria-label="Production Credits">
+          <h2 class="detail-block-title">Production Credits</h2>
+          <div id="creditsRows"></div>
+          <a id="projectBookBtn" href="https://wa.me/201014820150" target="_blank" rel="noopener" class="project-book-cta">
+            <span>Book a Similar Edit · WhatsApp</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
+      </div>
+
+      <!-- Optional Per-Project Stills / Frames -->
+      <div id="projectStillsWrap" class="project-stills-wrap" hidden>
+        <h2 class="detail-block-title">Frames & Behind the Scenes</h2>
+        <div id="projectStillsGrid" class="project-stills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Cut+Run Split Full-Bleed "Next Project" Banner -->
+    <a id="nextProjectBanner" href="#" class="next-project-banner">
+      <div id="nextProjectMedia" class="next-project-media"></div>
+      <div class="next-project-info">
+        <span class="next-label">Next Project →</span>
+        <h2 id="nextProjectTitle" class="next-title"></h2>
+        <span id="nextProjectMeta" class="next-meta"></span>
+      </div>
+    </a>
+
+    <nav class="project-pager-bar" aria-label="Project Navigation">
+      <a id="prevProjectLink" href="#">← Previous Project</a>
+      <a id="allProjectsFooterLink" href="./#work">All Projects</a>
+    </nav>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/video-utils.js"></script>
+  <script src="./js/project.js"></script>
+</body>
+</html>

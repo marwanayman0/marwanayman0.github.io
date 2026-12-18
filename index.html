@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marwan Ayman (Marxen) — Creative Video Editor</title>
+  <meta name="description" content="Creative Video Editor based in Cairo, Egypt. Engaging short-form content, Instagram Reels, TikTok, talking-head, medical, educational & commercial videos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Draft Preview Indicator (only shown when previewing edits from /admin) -->
+  <div id="draftBanner" class="draft-banner" hidden>
+    <span class="draft-banner-dot"></span>
+    <span>Previewing unsaved Studio draft</span>
+    <a href="./admin/">Back to Studio</a>
+  </div>
+
+  <!-- Mobile Cut+Run Golden Overlay Menu -->
+  <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <button id="closeMobileDrawer" class="mobile-drawer-close" type="button">Close ×</button>
+    <a href="#work" class="drawer-link">Selected Work</a>
+    <a href="#about" class="drawer-link">About & Skills</a>
+    <a href="#contact" class="drawer-link">Contact</a>
+    <a id="drawerDriveLink" href="https://drive.google.com/drive/folders/1CMY7JA7wUAk7MpG1HfXe6DScInxGkjkq" target="_blank" rel="noopener">Full Archive ↗</a>
+    <a id="drawerPhoneLink" href="tel:+201014820150">01014820150</a>
+  </div>
+
+  <!-- ======================================================================
+       OPENING HERO (Corrra Sky + Editorial Serif + Frosted Studio Showcase)
+       ====================================================================== -->
+  <header id="hero" class="hero">
+    <nav class="site-nav" aria-label="Main Navigation">
+      <a href="./" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span id="navBrandName" class="brand-name">Marwan Ayman</span>
+          <span id="navBrandAlias" class="brand-alias">MARXEN</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li class="nav-item"><a href="#work" class="nav-link is-active">Work</a></li>
+        <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+        <li class="nav-item">
+          <a id="navArchiveLink" href="https://drive.google.com/drive/folders/1CMY7JA7wUAk7MpG1HfXe6DScInxGkjkq" target="_blank" rel="noopener" class="nav-link">Archive ↗</a>
+        </li>
+        <li class="nav-item">
+          <a href="#contact" class="nav-link">Contact</a>
+          <!-- Corrra Swinging Paper Tag -->
+          <a id="availabilityTag" href="#contact" class="hanging-tag" aria-label="Availability status">
+            <span class="hanging-string"></span>
+            <span class="hanging-card">
+              <span class="hanging-eyelet"></span>
+              <span class="hanging-sparkle" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.1 6.4L20.5 10l-6.4 1.6L12 18l-2.1-6.4L3.5 10l6.4-1.6L12 2z"/>
+                </svg>
+              </span>
+              <span id="tagTopText" class="hanging-top">Available</span>
+              <span id="tagBottomText" class="hanging-bottom">CAIRO · GMT+2</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <button id="openMobileDrawer" class="mobile-menu-btn" type="button" aria-label="Open menu">Menu</button>
+    </nav>
+
+    <div class="hero-main">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        <span id="heroEyebrowText">Creative Video Editor · Cairo, Egypt</span>
+      </div>
+      <h1 id="heroTitle" class="hero-title">Short-form edits, crafted to stay.</h1>
+      <p id="heroSubtitle" class="hero-subtitle">
+        I'm Marwan Ayman — a Cairo-based video editor combining creative storytelling, smooth pacing, clean typography, and motion graphics for brands, creators, and businesses.
+      </p>
+      <div class="hero-actions">
+        <a id="heroCta" href="#work" class="btn-hero-primary">
+          <span id="heroCtaText">Explore Selected Work</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a id="heroWhatsappCta" href="https://wa.me/201014820150" target="_blank" rel="noopener" class="btn-hero-secondary">
+          <span id="heroPhoneText">01014820150 · WhatsApp</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Frosted-Bezel Interactive Studio Showcase -->
+    <div class="hero-showcase-wrap">
+      <div class="hero-bezel">
+        <div id="heroScreen" class="hero-screen">
+          <div class="hero-screen-bar">
+            <div class="hero-screen-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="heroClock">CAIRO · GMT+2</span>
+            <span>CLICK ANY EDIT TO OPEN</span>
+          </div>
+
+          <div id="heroTiles" class="hero-tiles" aria-label="Quick launch project previews"></div>
+
+          <div class="editor-dock" aria-label="Editing Toolkit & Direct Links">
+            <a href="#about" class="dock-item dock-pr" data-tip="Adobe Premiere Pro">Pr</a>
+            <a href="#about" class="dock-item dock-ae" data-tip="Adobe After Effects">Ae</a>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <a id="dockIg" href="https://www.instagram.com/marxen.visuals/" target="_blank" rel="noopener" class="dock-item dock-ig" data-tip="Instagram @marxen.visuals" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a id="dockWa" href="https://wa.me/201014820150" target="_blank" rel="noopener" class="dock-item dock-wa" data-tip="WhatsApp 01014820150" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+            <a id="dockDrive" href="https://drive.google.com/drive/folders/1CMY7JA7wUAk7MpG1HfXe6DScInxGkjkq" target="_blank" rel="noopener" class="dock-item dock-drive" data-tip="Full Drive Archive" aria-label="Google Drive Portfolio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </a>
+            <a id="dockMail" href="mailto:marwanayman1711@gmail.com" class="dock-item dock-mail" data-tip="Email Marwan" aria-label="Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         FOCUS AREAS (Corrra Editorial Column + Color-Coded Circular Badges)
+         ==================================================================== -->
+    <section class="focus-section" aria-labelledby="focusHeading">
+      <div class="container">
+        <div class="focus-intro">
+          <p class="section-kicker">What I Cut</p>
+          <h2 id="focusHeading" class="section-heading">Built for retention, rhythm, and clarity.</h2>
+          <p id="focusSubtext" class="section-lead">
+            Engaging, modern, and visually driven editing, with a focus on strong pacing, clean typography, motion graphics, and storytelling.
+          </p>
+        </div>
+
+        <div id="focusGrid" class="focus-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECT PARTITIONS (Cut+Run Editorial Partitions — Click to Enter)
+         ==================================================================== -->
+    <section id="work" class="projects-section" aria-labelledby="workHeading">
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <p class="section-kicker">Selected Projects</p>
+            <h2 id="workHeading" class="section-heading">Every edit, its own room.</h2>
+            <p class="projects-header-note">Select any project partition below to open its full screening page, video player, and production breakdown.</p>
+          </div>
+          <div id="filterBar" class="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+      </div>
+
+      <div id="partitionsList" class="partitions-list"></div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT, PORTRAIT & TOOLKIT
+         ==================================================================== -->
+    <section id="about" class="about-section" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <div class="portrait-card">
+              <div id="portraitFrame" class="portrait-frame"></div>
+              <div class="portrait-caption">
+                <span id="aboutLocation">Cairo, Egypt · GMT+2</span>
+                <span id="aboutAlias">MARXEN</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-kicker">About the Editor</p>
+            <h2 id="aboutHeading" class="section-heading">Marwan Ayman</h2>
+            <p id="aboutBio" class="about-bio"></p>
+            <div id="aboutStyleQuote" class="about-style-quote"></div>
+
+            <div class="toolkit-columns">
+              <div>
+                <h3 class="toolkit-heading">Core Software</h3>
+                <div id="softwareList" class="software-list"></div>
+              </div>
+              <div>
+                <h3 class="toolkit-heading">Specialized Skills</h3>
+                <div id="skillsList" class="skills-wrap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         OPTIONAL STILLS / PHOTOGRAPHY GALLERY (Editable in /admin)
+         ==================================================================== -->
+    <section id="gallerySection" class="gallery-section" hidden>
+      <div class="container">
+        <p class="section-kicker">Visual Archive</p>
+        <h2 id="galleryTitle" class="section-heading">Selected Frames & Stills</h2>
+        <p id="gallerySubtitle" class="section-lead"></p>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         OPTIONAL PRICING SECTION (Hidden until Marwan enables it in /admin)
+         ==================================================================== -->
+    <section id="pricingSection" class="pricing-section" hidden>
+      <div class="container">
+        <p class="section-kicker">Rates & Packages</p>
+        <h2 id="pricingTitle" class="section-heading">Packages & Rates</h2>
+        <p id="pricingNote" class="section-lead"></p>
+        <div id="pricingGrid" class="pricing-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       DIRECT CONTACT & FULL ARCHIVE FOOTER
+       ====================================================================== -->
+  <footer id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-top">
+        <div>
+          <p class="section-kicker" style="color: var(--accent-gold);">Start a Project</p>
+          <h2 id="contactHeadline" class="contact-heading">Have footage ready? Let's cut it.</h2>
+          <p id="contactSubtext" class="contact-sub"></p>
+        </div>
+
+        <div class="contact-direct-cards">
+          <div class="contact-row-card">
+            <div>
+              <span class="contact-row-label">Phone & WhatsApp</span>
+              <span id="contactPhoneDisplay" class="contact-row-val">01014820150</span>
+            </div>
+            <div class="contact-row-actions">
+              <button id="copyPhoneBtn" type="button" class="mini-action-btn">Copy</button>
+              <a id="callPhoneBtn" href="tel:+201014820150" class="mini-action-btn">Call</a>
+              <a id="whatsappBtn" href="https://wa.me/201014820150" target="_blank" rel="noopener" class="mini-action-btn is-accent">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="contact-row-card">
+            <div>
+              <span class="contact-row-label">Business Email</span>
+              <span id="contactEmailDisplay" class="contact-row-val">marwanayman1711@gmail.com</span>
+            </div>
+            <div class="contact-row-actions">
+              <button id="copyEmailBtn" type="button" class="mini-action-btn">Copy</button>
+              <a id="mailtoBtn" href="mailto:marwanayman1711@gmail.com" class="mini-action-btn">Email ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-links-bar">
+        <div id="socialLinks" class="social-link-group"></div>
+        <a id="footerDriveArchive" href="https://drive.google.com/drive/folders/1CMY7JA7wUAk7MpG1HfXe6DScInxGkjkq" target="_blank" rel="noopener" class="mini-action-btn">
+          Browse Full Google Drive Archive ↗
+        </a>
+      </div>
+
+      <div class="footer-bottom">
+        <span id="footerCopy">© Marwan Ayman (Marxen) · Cairo, Egypt</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox for Gallery Stills -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close">×</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/video-utils.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
