@@ -1,0 +1,207 @@
+{
+  "site": {
+    "name": "Marwan Ayman",
+    "alias": "MARXEN",
+    "headline": "Creative Video Editor",
+    "subheadline": "Engaging Short-Form Content for Brands, Creators & Businesses.",
+    "heroTitle": "Short-form edits, crafted to stay.",
+    "heroSubtitle": "I'm Marwan Ayman — a Cairo-based video editor combining creative storytelling, smooth pacing, clean typography, and motion graphics for brands, creators, and businesses.",
+    "heroCtaText": "Explore Selected Work",
+    "heroBgImage": "assets/hero-sky.jpg",
+    "location": "Cairo, Egypt",
+    "timezone": "Africa/Cairo",
+    "timezoneLabel": "GMT+2",
+    "available": true,
+    "availabilityTagTop": "Available",
+    "availabilityTagBottom": "CAIRO · GMT+2",
+    "bio": "I'm a video editor with experience creating engaging promotional videos and short-form content for different brands and businesses. I focus on combining creative storytelling, smooth pacing, and visual elements to create content that captures attention and communicates ideas effectively.",
+    "styleSummary": "Engaging, modern, and visually driven editing, with a focus on strong pacing, clean typography, motion graphics, and storytelling.",
+    "portraitUrl": ""
+  },
+  "focusAreas": [
+    {
+      "title": "Social Media Content",
+      "detail": "Instagram Reels, TikTok, and YouTube Shorts structured around strong hooks, rhythm, and retention.",
+      "accent": "#007AFF",
+      "icon": "film"
+    },
+    {
+      "title": "Talking-Head Videos",
+      "detail": "Clean pacing, kinetic typography, and purposeful visual layers that keep audiences locked in.",
+      "accent": "#36CC00",
+      "icon": "mic"
+    },
+    {
+      "title": "Medical & Educational",
+      "detail": "Clear, modern visual storytelling designed to make expert and medical knowledge effortless to follow.",
+      "accent": "#F99600",
+      "icon": "sparkles"
+    },
+    {
+      "title": "Cinematic Brand & Promo",
+      "detail": "Promotional and commercial edits built to elevate brands, campaigns, and local businesses.",
+      "accent": "#ED6038",
+      "icon": "clapper"
+    }
+  ],
+  "software": [
+    "Adobe Premiere Pro",
+    "Adobe After Effects"
+  ],
+  "skills": [
+    "Short-Form Video Editing",
+    "Motion Graphics",
+    "Typography & Text Animation",
+    "Visual Storytelling",
+    "Promotional Video Editing",
+    "Videography"
+  ],
+  "projects": [
+    {
+      "id": "dr-bahaa-abuzaid",
+      "title": "Medical Short-Form Storytelling",
+      "client": "Dr. Bahaa Abuzaid",
+      "clientHandle": "@drbahaaabuzaid",
+      "clientUrl": "https://www.instagram.com/drbahaaabuzaid/",
+      "category": "Medical & Educational",
+      "formatLabel": "9:16 Vertical Reel",
+      "year": "2025",
+      "aspect": "9:16",
+      "videoUrl": "https://drive.google.com/file/d/1VGf1ItLOVKSNGcmpIBnAUQ0l2gsq1ZlM/view?usp=drivesdk",
+      "thumbnailUrl": "",
+      "role": "Video editing, pacing, visual storytelling.",
+      "overview": "Edited an engaging medical educational short-form reel for Dr. Bahaa Abuzaid, balancing clear visual cues, smooth pacing, and clean typography so complex information stays easy to follow and visually compelling.",
+      "deliverables": "Instagram Reel · Short-Form Cut · Visual Storytelling",
+      "tools": ["Adobe Premiere Pro", "Adobe After Effects"],
+      "accentColor": "#2A619A",
+      "stills": []
+    },
+    {
+      "id": "tal2a-inthestands",
+      "title": "Matchday Vlog Edit",
+      "client": "tal2a.inthestands",
+      "clientHandle": "@tal2a.inthestands",
+      "clientUrl": "https://www.instagram.com/tal2a.inthestands/",
+      "category": "Sports & Vlog",
+      "formatLabel": "9:16 Vertical Vlog",
+      "year": "2025",
+      "aspect": "9:16",
+      "videoUrl": "https://drive.google.com/file/d/1OlSGW7qDG-3WMabi_CnS7-W7V1hlhffe/view?usp=drive_link",
+      "thumbnailUrl": "",
+      "role": "Editing match vlog using Premiere Pro and After Effects.",
+      "overview": "High-energy stadium matchday vlog cut for tal2a.inthestands. Built with dynamic pacing, motion accents in After Effects, and clean story flow to capture the live atmosphere from the stands.",
+      "deliverables": "Match Vlog Cut · Motion Graphics · Sound Pacing",
+      "tools": ["Adobe Premiere Pro", "Adobe After Effects"],
+      "accentColor": "#ED6038",
+      "stills": []
+    },
+    {
+      "id": "podcast-to-reels",
+      "title": "YouTube Podcast to Instagram Reel",
+      "client": "Podcast Repurposing",
+      "clientHandle": "Short-Form Adaptation",
+      "clientUrl": "",
+      "category": "Talking-Head & Podcast",
+      "formatLabel": "9:16 Vertical Reel",
+      "year": "2025",
+      "aspect": "9:16",
+      "videoUrl": "https://drive.google.com/file/d/1vzBarmC3-HBq7XlF_IAqCXostc1g00nv/view?usp=drive_link",
+      "thumbnailUrl": "",
+      "role": "A short-form video repurposed from a YouTube podcast and edited to fit Instagram Reels.",
+      "overview": "Transformed a long-form YouTube podcast segment into a native vertical Instagram Reel — tightening the spoken rhythm, framing for 9:16 mobile viewing, and layering crisp text animation and visual beats.",
+      "deliverables": "Long-to-Short Repurpose · Typography · 9:16 Framing",
+      "tools": ["Adobe Premiere Pro", "Adobe After Effects"],
+      "accentColor": "#33384A",
+      "stills": []
+    },
+    {
+      "id": "featured-instagram-reel",
+      "title": "Creator Collaboration Reel",
+      "client": "Featured Creator Reel",
+      "clientHandle": "Instagram Reel",
+      "clientUrl": "https://www.instagram.com/reel/DgdUgeyM__h/",
+      "category": "Social Media Content",
+      "formatLabel": "9:16 Instagram Reel",
+      "year": "2025",
+      "aspect": "9:16",
+      "videoUrl": "https://www.instagram.com/reel/DgdUgeyM__h/",
+      "thumbnailUrl": "",
+      "role": "Short-form editing, dynamic pacing, motion typography, and visual polish.",
+      "overview": "Published creator short-form reel designed for Instagram engagement—combining tight cuts, clean visual transitions, and modern motion graphics.",
+      "deliverables": "Instagram Reel · Short-Form Edit · Motion Graphics",
+      "tools": ["Adobe Premiere Pro", "Adobe After Effects"],
+      "accentColor": "#535398",
+      "stills": []
+    },
+    {
+      "id": "full-production-fb-reel",
+      "title": "End-to-End Facebook Reel Production",
+      "client": "Full Production Showcase",
+      "clientHandle": "Facebook Reels",
+      "clientUrl": "https://www.facebook.com/reel/4113489808885445",
+      "category": "Full Production",
+      "formatLabel": "9:16 Facebook Reel",
+      "year": "2025",
+      "aspect": "9:16",
+      "videoUrl": "https://www.facebook.com/reel/4113489808885445",
+      "thumbnailUrl": "",
+      "role": "Managed the entire production from scratch—from brainstorming the concept and filming to editing the final short-form video, optimized for Facebook Reels.",
+      "overview": "Complete concept-to-delivery short-form production. Handled creative brainstorming, on-set videography and framing, and final post-production editing tailored specifically for Facebook Reels retention.",
+      "deliverables": "Concept · Videography · Full Post-Production",
+      "tools": ["Videography", "Adobe Premiere Pro", "Adobe After Effects"],
+      "accentColor": "#2D7A4F",
+      "stills": []
+    }
+  ],
+  "gallery": {
+    "enabled": false,
+    "title": "Selected Frames & Stills",
+    "subtitle": "Behind-the-scenes photography, color frames, and motion stills.",
+    "items": []
+  },
+  "pricing": {
+    "enabled": false,
+    "title": "Packages & Rates",
+    "note": "Flexible rates for single edits, campaign bundles, and monthly creator retainers.",
+    "packages": [
+      {
+        "name": "Single Reel / Short",
+        "price": "Custom",
+        "cadence": "per video",
+        "description": "Engaging vertical edit crafted for Instagram Reels, TikTok, or YouTube Shorts.",
+        "features": [
+          "Up to 60s vertical edit (9:16)",
+          "Clean typography & motion graphics",
+          "Pacing, sound design & color polish",
+          "2 revision rounds"
+        ]
+      },
+      {
+        "name": "Monthly Content Partner",
+        "price": "Custom",
+        "cadence": "per month",
+        "description": "Consistent weekly short-form production for creators, clinics, and brands.",
+        "features": [
+          "12–20 short-form videos per month",
+          "Consistent brand typography & pacing system",
+          "Priority delivery & direct WhatsApp access",
+          "Optional on-site filming in Cairo"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "phone": "01014820150",
+    "phoneInternational": "+201014820150",
+    "whatsapp": "https://wa.me/201014820150",
+    "email": "marwanayman1711@gmail.com",
+    "instagram": "https://www.instagram.com/marxen.visuals/",
+    "instagramHandle": "@marxen.visuals",
+    "linkedin": "https://www.linkedin.com/in/marwan-ayman-851237248",
+    "drivePortfolio": "https://drive.google.com/drive/folders/1CMY7JA7wUAk7MpG1HfXe6DScInxGkjkq",
+    "youtube": "",
+    "tiktok": "",
+    "ctaHeadline": "Have footage ready? Let's cut it.",
+    "ctaSubtext": "Available for brands, creators, clinics, and businesses in Cairo and worldwide."
+  }
+}
