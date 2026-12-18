@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Owner Access — Marxen Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       GITHUB OWNER AUTHENTICATION GATE
+       Blocks all non-owners: verifies GitHub token write/owner access to the
+       exact portfolio repository before showing any editor UI.
+       ====================================================================== -->
+  <section id="authGate" class="auth-gate" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-lock-badge" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+
+      <h1 id="authTitle" class="auth-title">Owner Access Only</h1>
+      <p id="authSubtitle" class="auth-sub">
+        Sign in with the GitHub repository owner’s Personal Access Token to unlock Marxen Studio and edit the live portfolio.
+      </p>
+
+      <div id="authLockedRepoNote" class="auth-repo-locked-note" hidden></div>
+
+      <form id="authForm" autocomplete="off">
+        <div class="field-grid">
+          <div class="field">
+            <label for="gateOwner">GitHub Username</label>
+            <input id="gateOwner" type="text" placeholder="e.g. marwanayman" required />
+          </div>
+          <div class="field">
+            <label for="gateRepo">Repository Name</label>
+            <input id="gateRepo" type="text" placeholder="e.g. marwanayman.github.io" required />
+          </div>
+          <div class="field">
+            <label for="gateBranch">Branch</label>
+            <input id="gateBranch" type="text" value="main" required />
+          </div>
+          <div class="field is-full">
+            <label for="gateToken">Owner GitHub Personal Access Token</label>
+            <input id="gateToken" type="password" placeholder="github_pat_..." required autocomplete="off" />
+          </div>
+        </div>
+
+        <div id="authError" class="auth-error" hidden></div>
+
+        <div style="margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <a href="../index.html" class="btn btn-sm">← Back to Portfolio</a>
+          <button id="authSubmitBtn" type="submit" class="btn btn-publish">Verify Owner & Unlock</button>
+        </div>
+      </form>
+
+      <details class="auth-help-details">
+        <summary>How to get your Owner GitHub Token (1-time setup) ▾</summary>
+        <ol class="setup-steps" style="margin-top: 12px; margin-bottom: 0;">
+          <li>Log in to Marwan’s GitHub account → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.</li>
+          <li>Click <strong>Generate new token</strong>, name it <em>Portfolio Studio</em>, and pick an expiration (e.g. 1 year).</li>
+          <li>Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose this portfolio repository.</li>
+          <li>Under <strong>Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>.</li>
+          <li>Click <strong>Generate token</strong>, copy it, and paste it above. It stays saved privately in your browser only.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       LOCKED STUDIO WORKSPACE (Remains hidden until GitHub Owner Verified)
+       ====================================================================== -->
+  <div id="studioApp" hidden>
+    <header class="studio-header">
+      <div class="studio-header-inner">
+        <div class="studio-brand">
+          <span class="studio-brand-title">Marxen Studio</span>
+          <span class="studio-badge">Owner Verified</span>
+        </div>
+
+        <div class="studio-actions">
+          <a href="../index.html" class="btn btn-ghost-dark">← Live Website</a>
+          <button id="previewBtn" type="button" class="btn btn-ghost-dark">Preview Changes</button>
+          <button id="signOutBtn" type="button" class="btn btn-ghost-dark">Lock & Sign Out</button>
+          <button id="publishBtn" type="button" class="btn btn-publish">Publish Live</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="status-strip">
+      <div class="status-strip-inner">
+        <div class="gh-status-pill">
+          <span id="ghDot" class="status-dot is-connected"></span>
+          <span id="ghStatusText">Verified GitHub Owner</span>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span id="pendingMediaCount" style="font-family: var(--font-mono); font-size: 11.5px;"></span>
+          <button id="downloadJsonBtn" type="button" class="btn btn-sm">Download Backup</button>
+          <button id="resetDraftBtn" type="button" class="btn btn-sm">Reload Live Data</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-layout">
+      <aside class="studio-sidebar" aria-label="Editor Sections">
+        <button type="button" class="tab-btn is-active" data-tab="projects">
+          <span>Video Projects</span>
+          <span id="tabCountProjects" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="gallery">
+          <span>Photos & Stills</span>
+          <span id="tabCountGallery" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="profile">
+          <span>Profile & Opening</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="skills">
+          <span>Niches, Skills & Pricing</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="contact">
+          <span>Phone & Contact</span>
+        </button>
+
+        <div class="sidebar-help-box">
+          <strong>How to update your site</strong>
+          1. Edit text, paste video links, or upload photos.<br />
+          2. Click <b>Preview Changes</b> to see how it looks.<br />
+          3. Click <b>Publish Live</b> — GitHub updates your live portfolio automatically in ~30 seconds.
+        </div>
+      </aside>
+
+      <main>
+        <!-- TAB 1: VIDEO PROJECTS -->
+        <section id="panel-projects" class="panel is-active">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Video Projects</h1>
+              <p class="panel-sub">Each project becomes its own partition on the homepage and its own full screening page when clicked.</p>
+            </div>
+            <button id="addProjectBtn" type="button" class="btn btn-sky">+ Add New Video Project</button>
+          </div>
+
+          <div id="projectsEditorList" style="display: flex; flex-direction: column; gap: 18px;"></div>
+        </section>
+
+        <!-- TAB 2: PHOTOS & STILLS GALLERY -->
+        <section id="panel-gallery" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Photos & Stills Gallery</h1>
+              <p class="panel-sub">Upload behind-the-scenes photos, color frames, or photography stills to show a visual gallery on your homepage.</p>
+            </div>
+            <label class="file-input-label" style="padding: 10px 18px; border-radius: 999px;">
+              <span>+ Upload Photo</span>
+              <input id="addGalleryPhotoInput" type="file" accept="image/*" multiple />
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="toggle-row" style="margin-bottom: 18px;">
+              <div>
+                <strong>Show Photos & Stills Section on Homepage</strong>
+                <div class="field-hint">Turn this ON once you upload at least one photo below.</div>
+              </div>
+              <input id="galleryEnabled" type="checkbox" />
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="galleryTitleInput">Section Title</label>
+                <input id="galleryTitleInput" type="text" />
+              </div>
+              <div class="field">
+                <label for="gallerySubtitleInput">Section Subtitle</label>
+                <input id="gallerySubtitleInput" type="text" />
+              </div>
+            </div>
+          </div>
+
+          <div id="galleryEditorList" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;"></div>
+        </section>
+
+        <!-- TAB 3: PROFILE & OPENING -->
+        <section id="panel-profile" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Profile & Website Opening</h1>
+              <p class="panel-sub">Customize your opening hero text, background sky/photo, your portrait headshot, and About bio.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">Brand & Opening Hero</h2></div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="siteName">Full Name</label>
+                <input id="siteName" type="text" />
+              </div>
+              <div class="field">
+                <label for="siteAlias">Brand Alias / Handle Badge</label>
+                <input id="siteAlias" type="text" placeholder="MARXEN" />
+              </div>
+              <div class="field is-full">
+                <label for="siteHeroTitle">Big Opening Headline</label>
+                <input id="siteHeroTitle" type="text" />
+              </div>
+              <div class="field is-full">
+                <label for="siteHeroSubtitle">Opening Subtitle</label>
+                <textarea id="siteHeroSubtitle"></textarea>
+              </div>
+              <div class="field">
+                <label for="siteHeadline">Role / One-line Tag</label>
+                <input id="siteHeadline" type="text" />
+              </div>
+              <div class="field">
+                <label for="siteHeroCtaText">Main Opening Button Text</label>
+                <input id="siteHeroCtaText" type="text" />
+              </div>
+              <div class="field">
+                <label for="siteLocation">Location</label>
+                <input id="siteLocation" type="text" />
+              </div>
+              <div class="field">
+                <label for="siteTimezoneLabel">Timezone Label</label>
+                <input id="siteTimezoneLabel" type="text" />
+              </div>
+
+              <div class="field is-full">
+                <label>Opening Hero Background Image</label>
+                <div class="upload-row">
+                  <div id="heroBgPreview" class="upload-preview">No image</div>
+                  <div class="upload-controls">
+                    <label class="file-input-label">
+                      <span>Upload New Background</span>
+                      <input id="heroBgFile" type="file" accept="image/*" />
+                    </label>
+                    <button id="resetHeroBgBtn" type="button" class="btn btn-sm">Reset Default Sky</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field is-full">
+                <div class="toggle-row">
+                  <div>
+                    <strong>Show Swinging “Available” Tag in Top Menu</strong>
+                    <div class="field-hint">Turn OFF if you're fully booked.</div>
+                  </div>
+                  <input id="siteAvailable" type="checkbox" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="siteTagTop">Swinging Tag Main Word</label>
+                <input id="siteTagTop" type="text" placeholder="Available" />
+              </div>
+              <div class="field">
+                <label for="siteTagBottom">Swinging Tag Small Text</label>
+                <input id="siteTagBottom" type="text" placeholder="CAIRO · GMT+2" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">About Bio & Portrait Photo</h2></div>
+            <div class="field-grid">
+              <div class="field is-full">
+                <label>Your Portrait / Profile Photo</label>
+                <div class="upload-row">
+                  <div id="portraitPreview" class="upload-preview">No photo</div>
+                  <div class="upload-controls">
+                    <label class="file-input-label">
+                      <span>Upload Portrait Photo</span>
+                      <input id="portraitFile" type="file" accept="image/*" />
+                    </label>
+                    <button id="clearPortraitBtn" type="button" class="btn btn-sm">Remove Photo</button>
+                  </div>
+                </div>
+              </div>
+              <div class="field is-full">
+                <label for="siteBio">Short Bio</label>
+                <textarea id="siteBio"></textarea>
+              </div>
+              <div class="field is-full">
+                <label for="siteStyleSummary">Signature Editing Style</label>
+                <textarea id="siteStyleSummary"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: NICHES, SKILLS & PRICING -->
+        <section id="panel-skills" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Niches, Skills & Pricing</h1>
+              <p class="panel-sub">Update your focus areas, editing software, skills, and enable pricing whenever you're ready.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Software & Specialized Skills</h2>
+            </div>
+            <div class="field-grid">
+              <div class="field is-full">
+                <label for="softwareInput">Core Editing Software (comma separated)</label>
+                <input id="softwareInput" type="text" placeholder="Adobe Premiere Pro, Adobe After Effects" />
+              </div>
+              <div class="field is-full">
+                <label for="skillsInput">Specialized Skills (comma separated)</label>
+                <textarea id="skillsInput" placeholder="Short-Form Video Editing, Motion Graphics, Typography..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Focus Areas / Video Types</h2>
+              <button id="addFocusBtn" type="button" class="btn btn-sm">+ Add Focus Area</button>
+            </div>
+            <div id="focusEditorList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Pricing / Packages Section</h2>
+              <button id="addPackageBtn" type="button" class="btn btn-sm">+ Add Package</button>
+            </div>
+            <div class="toggle-row" style="margin-bottom: 18px;">
+              <div>
+                <strong>Show Pricing Section on Website</strong>
+                <div class="field-hint">Currently OFF while pricing is “To be decided”. Flip ON whenever ready!</div>
+              </div>
+              <input id="pricingEnabled" type="checkbox" />
+            </div>
+            <div class="field-grid" style="margin-bottom: 18px;">
+              <div class="field">
+                <label for="pricingTitleInput">Pricing Heading</label>
+                <input id="pricingTitleInput" type="text" />
+              </div>
+              <div class="field">
+                <label for="pricingNoteInput">Pricing Note</label>
+                <input id="pricingNoteInput" type="text" />
+              </div>
+            </div>
+            <div id="pricingEditorList" style="display: flex; flex-direction: column; gap: 14px;"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PHONE & CONTACT -->
+        <section id="panel-contact" class="panel">
+          <div class="panel-head">
+            <div>
+              <h1 class="panel-title">Phone, WhatsApp & Social Links</h1>
+              <p class="panel-sub">Any link you leave blank will automatically hide on the website.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field-grid">
+              <div class="field">
+                <label for="contactPhone">Phone Number (Displayed)</label>
+                <input id="contactPhone" type="text" placeholder="01014820150" />
+              </div>
+              <div class="field">
+                <label for="contactPhoneIntl">International Number (for Call & WhatsApp)</label>
+                <input id="contactPhoneIntl" type="text" placeholder="+201014820150" />
+              </div>
+              <div class="field">
+                <label for="contactWhatsapp">WhatsApp Direct Link</label>
+                <input id="contactWhatsapp" type="url" placeholder="https://wa.me/201014820150" />
+              </div>
+              <div class="field">
+                <label for="contactEmail">Business Email</label>
+                <input id="contactEmail" type="email" />
+              </div>
+              <div class="field">
+                <label for="contactInstagram">Instagram URL</label>
+                <input id="contactInstagram" type="url" />
+              </div>
+              <div class="field">
+                <label for="contactInstagramHandle">Instagram Handle Label</label>
+                <input id="contactInstagramHandle" type="text" placeholder="@marxen.visuals" />
+              </div>
+              <div class="field">
+                <label for="contactLinkedin">LinkedIn URL</label>
+                <input id="contactLinkedin" type="url" />
+              </div>
+              <div class="field">
+                <label for="contactDrive">Full Google Drive Portfolio Folder URL</label>
+                <input id="contactDrive" type="url" />
+              </div>
+              <div class="field">
+                <label for="contactYoutube">YouTube URL (optional)</label>
+                <input id="contactYoutube" type="url" placeholder="Leave blank to hide" />
+              </div>
+              <div class="field">
+                <label for="contactTiktok">TikTok URL (optional)</label>
+                <input id="contactTiktok" type="url" placeholder="Leave blank to hide" />
+              </div>
+              <div class="field is-full">
+                <label for="contactCtaHeadline">Footer Contact Headline</label>
+                <input id="contactCtaHeadline" type="text" />
+              </div>
+              <div class="field is-full">
+                <label for="contactCtaSubtext">Footer Contact Subtext</label>
+                <textarea id="contactCtaSubtext"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="studioToast" class="studio-toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/video-utils.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
